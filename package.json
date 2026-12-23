@@ -1,0 +1,19 @@
+{
+  "name": "creditwise",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CreditWise - credit health workspace migrated for AI Studio",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run build && node server/index.js",
+    "build": "npm run build --workspace=client",
+    "start": "node server/index.js",
+    "lint": "npm run lint --workspace=client"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
+}

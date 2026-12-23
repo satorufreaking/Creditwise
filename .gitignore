@@ -26,3 +26,7 @@ coverage/
 # Local databases
 *.sqlite
 *.db
+
+# Local AI Studio metadata and uploaded chat attachments
+.aistudio/
+public/assets/aistudio/

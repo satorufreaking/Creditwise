@@ -83,7 +83,7 @@ export default function AuthScreen({ onSubmit, isSubmitting, error }) {
       {mode === 'login' && <button className="auth-text-link forgot-link" type="button" onClick={() => switchMode('forgot')}>Forgot password?</button>}
       <button className="primary-button auth-submit" type="submit" disabled={submitting}>{submitting ? 'Please wait…' : mode === 'register' ? 'Create account' : mode === 'forgot' ? 'Send reset request' : mode === 'reset' ? 'Update password' : 'Log in'}</button>
     </form>
-    {devResetToken && <div className="dev-reset-box"><strong>Development reset link</strong><p>Email delivery is not configured. Use this one-time token locally:</p><code>{devResetToken}</code><button type="button" className="auth-text-link" onClick={() => { setResetToken(devResetToken); setMode('reset'); setMessage(''); setDevResetToken('') }}>Continue to reset password</button></div>}
+    {devResetToken && <div className="dev-reset-box"><strong>Preview reset token</strong><p>Email delivery is not configured here, so no email was sent. Click below to reset your password now:</p><code>{devResetToken}</code><button type="button" className="auth-text-link" onClick={() => { setResetToken(devResetToken); setMode('reset'); setMessage(''); setDevResetToken('') }}>Continue to reset password</button></div>}
     {mode === 'forgot' && <button className="auth-text-link auth-back-link" type="button" onClick={() => switchMode('login')}>Back to log in</button>}
     {mode === 'reset' && <button className="auth-text-link auth-back-link" type="button" onClick={() => switchMode('login')}>Back to log in</button>}
     <p className="auth-note">Your credit profile is private to your account. CreditWise provides guidance, not an official bureau score.</p>
